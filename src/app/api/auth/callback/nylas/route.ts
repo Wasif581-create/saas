@@ -28,18 +28,45 @@ export async function GET(request: Request) {
         const response = await nylas.auth.exchangeCodeForToken(codeExchangePayload);
         const { grantId } = response;
 
+        // Instead of creating a Grant record, we'll update the Account model
+        // Generate a token for the account
         const token = crypto.randomUUID()
 
-        await db.grant.create({
-            data: {
-                id: grantId,
-                token,
-                userId,
+        // Check if an account with this grantId already exists
+        let account = await db.account.findUnique({
+            where: {
+                token: grantId
             }
-        })
+        });
 
-        return NextResponse.json({ message: "OAuth2 flow completed successfully for grant ID: " + grantId });
+        if (account) {
+            // Update existing account
+            account = await db.account.update({
+                where: {
+                    token: grantId
+                },
+                data: {
+                    token: grantId,
+                    userId: userId,
+                }
+            });
+        } else {
+            // Create new account
+            account = await db.account.create({
+                data: {
+                    id: grantId,
+                    token: grantId,
+                    userId: userId,
+                    provider: 'Nylas',
+                    emailAddress: '', // Will be updated when we fetch account details
+                    name: 'Nylas Account'
+                }
+            });
+        }
+
+        return NextResponse.json({ message: "OAuth2 flow completed successfully for account ID: " + account.id });
     } catch (error) {
+        console.error("Nylas OAuth error:", error);
         return NextResponse.json({ error: "Failed to exchange authorization code for token" }, { status: 500 });
     }
 }
