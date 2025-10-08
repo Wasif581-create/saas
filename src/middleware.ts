@@ -16,9 +16,10 @@ export default clerkMiddleware((auth, req) => {
   if (!isPublicRoute(req)) {
     auth().protect()
   }
-
+}, {
+  // Configure the publishable key explicitly
+  publishableKey: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
 })
-
 
 export const config = {
   matcher: [
@@ -27,4 +28,4 @@ export const config = {
     // Always run for API routes
     '/(api|trpc)(.*)',
   ],
-};
+}

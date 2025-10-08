@@ -67,3 +67,26 @@ STRIPE_PRICE_ID="your_stripe_price_id"
 ## Deployment
 
 This application is ready for deployment to Vercel. Make sure to set up all the environment variables in your Vercel project settings.
+
+### Vercel Deployment Steps
+
+1. Push your code to GitHub
+2. Connect your GitHub repository to Vercel
+3. Configure the environment variables in Vercel:
+   - Make sure to set `NEXTAUTH_URL` and `NEXT_PUBLIC_URL` to your Vercel deployment URL
+   - Set all the Clerk environment variables
+   - Set all the database and API keys
+
+### Fixing Clerk "Invalid Host" Error
+
+If you encounter the "Invalid host" error from Clerk after deployment:
+
+1. Go to your Clerk dashboard
+2. Navigate to "Settings" > "Domains"
+3. Add your Vercel deployment URL to the list of allowed domains
+4. Make sure both the root domain and any subdomains are included
+
+For example, if your Vercel URL is `https://your-app.vercel.app`, add:
+- `your-app.vercel.app` to the allowed domains list
+
+This will resolve the "Invalid host" error and allow Clerk to work properly on your deployed application.
