@@ -1,77 +1,69 @@
-![Full Stack Chat PDF Clone](https://github.com/user-attachments/assets/03580ec6-99f0-4f3e-8a0d-141e15d2e17b)
+# SaaS Email Client
 
-[Link to YouTube Tutorial]([https://www.youtube.com/watch?v=bZFedu-0emE](https://youtu.be/Qm7-7PnszM4))
+A minimalistic, AI-powered email client built with Next.js 14.
 
-# Overview
+## Features
 
-Welcome to this comprehensive full-stack tutorial where we build and deploy a fully featured AI powered email client using NextJS 14. Join me as we build an entire project from the ground up and seamlessly deploy it to Vercel 🚀. The application also includes a subscription feature, where users can subscribe to access premium features. The subscription process is handled using Stripe for payments and webhooks for event processing.
+- User authentication with Clerk
+- Email management with Aurinko API integration
+- AI-powered chat functionality
+- Subscription management with Stripe
+- PostgreSQL database with Prisma ORM
+- Serverless deployment ready
 
+## Technologies Used
 
-# Technologies and Frameworks
-
-- Next.js
-- React
+- Next.js 14 with App Router
 - TypeScript
 - Tailwind CSS
-- Clerk
+- Clerk (Authentication)
 - Prisma ORM
-- PostgreSQL
-- AWS SDK
-- OpenAI API
-- Stripe
-- Axios
-- Pinecone
-- OpenAI Edge
-- Neon Database Serverless
-- @tanstack/react-query
-- @clerk/nextjs
-- clsx
-- tailwind-merge
+- PostgreSQL (NeonDB)
+- Stripe (Payments)
+- Aurinko API (Email Integration)
+- OpenAI (AI Features)
 
-# Installation
+## Getting Started
 
-Follow the steps below to install and setup the project:
+1. Clone the repository
+2. Install dependencies with `npm install`
+3. Set up environment variables in `.env`
+4. Run the development server with `npm run dev`
 
-1. **Clone the repository**
+## Environment Variables
 
-   Open your terminal and run the following command:
+Create a `.env` file with the following variables:
 
-   ```bash
-   git clone https://github.com/Elliott-Chong/normalhuman.git
-   ```
+```
+# Database
+DATABASE_URL="your_neon_db_url"
 
-2. **Navigate to the project directory**
+# NextAuth
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="your_nextauth_secret"
 
-   ```bash
-   cd normalhuman
-   ```
+# Clerk
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="your_clerk_publishable_key"
+CLERK_SECRET_KEY="your_clerk_secret_key"
+CLERK_WEBHOOK_SECRET="your_clerk_webhook_secret"
 
-3. **Install Node.js**
+# Aurinko API
+AURINKO_CLIENT_ID="your_aurinko_client_id"
+NEXT_PUBLIC_AURINKO_CLIENT_ID="your_aurinko_client_id"
+AURINKO_CLIENT_SECRET="your_aurinko_client_secret"
+AURINKO_SIGNING_SECRET="your_aurinko_signing_secret"
+AURINKO_REDIRECT_URI="http://localhost:3000/api/aurinko/callback"
 
-   The project requires Node.js version 13.4.19 or later. You can download it from [here](https://nodejs.org/en/download/).
+# OpenAI
+OPENAI_API_KEY="your_openai_api_key"
 
-4. **Install the required dependencies**
+# Stripe
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY="your_stripe_publishable_key"
+STRIPE_SECRET_KEY="your_stripe_secret_key"
+STRIPE_WEBHOOK_SECRET="your_stripe_webhook_secret"
+STRIPE_PRICE_ID="your_stripe_price_id"
+```
 
-   Run the following command to install all the required dependencies:
+## Deployment
 
-   ```bash
-   npm install
-   ```
-
-   This will install all the dependencies listed in the `package.json` file, including Next.js, React, React DOM, Axios, Stripe, Tailwind CSS, and other specific dependencies such as "@aws-sdk/client-s3" and "@clerk/nextjs".
-
-5. **Setup environment variables**
-
-    Create a `.env` file in the root directory of your project and add the required environment variables.
-
-6. **Run the project**
-
-    Now, you can run the project using the following command:
-
-    ```bash
-    npm run dev
-    ```
-
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-
+This application is ready for deployment to Vercel. Make sure to set up all the environment variables in your Vercel project settings.
